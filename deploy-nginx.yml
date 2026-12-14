@@ -1,0 +1,18 @@
+---
+- name: Deploy custom website
+  hosts: redhat-worker
+  become: yes
+
+  tasks:
+    - name: Remove default index page link
+      file:
+        path: /usr/share/nginx/html/index.html
+        state: absent
+
+    - name: Copy custom website
+      copy:
+        src: index.html
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
